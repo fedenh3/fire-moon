@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Mensaje enviado{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h2>✅ ¡Gracias {{ nombre }}!</h2>
+    <p>Tu mensaje fue enviado con éxito. Te responderemos pronto.</p>
+    <a href="/" class="btn btn-warning mt-3">Volver al inicio</a>
+</div>
+{% endblock %}

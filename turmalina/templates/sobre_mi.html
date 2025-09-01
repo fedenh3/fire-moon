@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="text-center space-y-6">
+  <h1 class="text-4xl font-bold text-purple-300">🌌 Sobre mí 🌌</h1>
+
+  <p class="max-w-2xl mx-auto text-lg leading-relaxed text-purple-100">
+    Bienvenido a <span class="text-purple-300">Sirianmart</span>, un espacio creado con amor y dedicación 
+    para compartir herramientas de autoconocimiento, espiritualidad y conexión con lo invisible. ✨
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-8 mt-10">
+    <!-- Imagen esotérica -->
+    <div class="flex justify-center">
+      <img src="{% static 'img/sobre-mi.jpg' %}" alt="Astrología" class="rounded-2xl shadow-lg border border-purple-500/50 max-h-96 object-cover">
+    </div>
+
+    <!-- Texto -->
+    <div class="bg-black/40 rounded-2xl p-6 border border-purple-500/40 shadow-lg text-left">
+      <h2 class="text-2xl font-semibold text-purple-300 mb-4">✨ Mi camino</h2>
+      <p class="mb-4 text-purple-100">
+        Desde hace años me dedico al estudio y práctica de la astrología, el tarot y la mediumnidad.
+        Mi misión es acompañar a las personas en su viaje espiritual y brindar claridad en los momentos de duda.
+      </p>
+      <p class="text-purple-100">
+        Aquí encontrarás <span class="text-purple-300">servicios, cursos y productos esotéricos</span>
+        cuidadosamente seleccionados para ayudarte en tu crecimiento interior. 🌙
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

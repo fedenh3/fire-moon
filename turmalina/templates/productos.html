@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="text-3xl font-bold text-purple-200 text-center mb-8">🌌 Nuestra Tienda</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+  {% for producto in productos %}
+    <div class="bg-black/70 rounded-2xl shadow-lg border border-purple-700 hover:scale-105 transition overflow-hidden">
+      <div class="img-container">
+        {% if producto.imagen %}
+          <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="w-full h-48 object-cover">
+        {% else %}
+          <img src="{% static 'img/default.jpg' %}" alt="Sin imagen" class="w-full h-48 object-cover">
+        {% endif %}
+      </div>
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-purple-300 mb-2">{{ producto.nombre }}</h3>
+        <p class="text-purple-100 text-sm mb-2">{{ producto.descripcion|truncatewords:15 }}</p>
+        <p class="text-yellow-300 font-bold text-lg mb-4">$ {{ producto.precio }}</p>
+        <form method="post" action="{% url 'agregar_al_carrito' producto.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-glow w-full">Agregar al carrito</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% if not productos %}
+  <p class="text-center text-purple-200 mt-10">✨ No hay productos disponibles en este momento ✨</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Carrito - Sirianmart{% endblock %}
+
+{% block content %}
+<h2 class="text-3xl font-bold mb-6">🛍️ Tu Carrito</h2>
+
+{% if carrito %}
+    <div class="bg-black/60 p-6 rounded-lg shadow-lg">
+        <table class="table-auto w-full text-white">
+            <thead>
+                <tr class="border-b border-gray-700">
+                    <th class="px-4 py-2 text-left">Producto</th>
+                    <th class="px-4 py-2 text-center">Cantidad</th>
+                    <th class="px-4 py-2 text-right">Precio</th>
+                    <th class="px-4 py-2 text-right">Subtotal</th>
+                    <th class="px-4 py-2 text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for id, item in carrito.items %}
+                <tr class="border-b border-gray-800">
+                    <td class="px-4 py-2">{{ item.nombre }}</td>
+                    <td class="px-4 py-2 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <a href="{% url 'disminuir_cantidad' id %}" class="px-2 py-1 bg-red-600 hover:bg-red-700 rounded">➖</a>
+                            <span>{{ item.cantidad }}</span>
+                            <a href="{% url 'aumentar_cantidad' id %}" class="px-2 py-1 bg-green-600 hover:bg-green-700 rounded">➕</a>
+                        </div>
+                    </td>
+                    <td class="px-4 py-2 text-right">${{ item.precio }}</td>
+                    <td class="px-4 py-2 text-right">${{ item.precio|floatformat:2|add:item.cantidad|floatformat:2 }}</td>
+                    <td class="px-4 py-2 text-center">
+                        <a href="{% url 'eliminar_del_carrito' id %}" class="px-3 py-1 bg-gray-700 hover:bg-gray-800 rounded">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-right mt-6">
+            <h3 class="text-xl font-bold">Total: ${{ total }}</h3>
+        </div>
+    </div>
+
+    <div class="mt-6 flex justify-between">
+        <a href="{% url 'productos' %}" class="btn bg-purple-600 hover:bg-purple-700">⬅️ Seguir comprando</a>
+        <a href="#" class="btn bg-yellow-500 hover:bg-yellow-600">💳 Finalizar compra</a>
+    </div>
+{% else %}
+    <p class="text-lg">Tu carrito está vacío.</p>
+    <a href="{% url 'productos' %}" class="btn bg-purple-600 hover:bg-purple-700 mt-4">Ir a la tienda</a>
+{% endif %}
+{% endblock %}

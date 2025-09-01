@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Inicio - Sirianmart{% endblock %}
+
+{% block content %}
+<!-- Hero con imagen de fondo -->
+<section class="relative w-full h-[80vh] bg-cover bg-center flex items-center justify-center text-center"
+  style="background-image: url('/static/img/Hero.jpg');">
+  <div class="bg-black/50 p-8 rounded-2xl">
+    <h1 class="text-4xl md:text-6xl font-bold text-white">
+      🌙 Bienvenidos a Sirianmart
+    </h1>
+    <p class="text-lg text-gray-200 mt-4">
+      Explora el mundo esotérico: tarot, astrología, cursos y más
+    </p>
+
+    <!-- Botón sorpresa -->
+    <div class="mt-6">
+  <button id="btn-consejo"
+    class="bg-purple-600 hover:bg-purple-800 text-white px-6 py-3 rounded-xl shadow-lg transition transform hover:scale-105">
+    🎁 Ver consejo del día
+  </button>
+</div>
+
+{% if consejo %}
+<div id="caja-consejo"
+  class="hidden mt-6 bg-purple-100 text-purple-800 px-6 py-4 rounded-2xl shadow-lg max-w-lg mx-auto text-center">
+  <h3 class="text-xl font-semibold mb-2">✨ Consejo del día ✨</h3>
+  <p class="text-gray-700">{{ consejo.texto }}</p>
+</div>
+{% endif %}
+    <!-- Fin consejo -->
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btn-consejo");
+    const caja = document.getElementById("caja-consejo");
+
+    if (btn && caja) {
+      btn.addEventListener("click", () => {
+        caja.classList.toggle("hidden");
+        caja.classList.toggle("animate-fadeIn");
+      });
+    }
+  });
+</script>
+
+<style>
+  /* Animación fadeIn */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-out;
+  }
+</style>
+
+
+
+<!-- Sección blanca -->
+<section class="py-20 bg-white text-center text-gray-800">
+  <h2 class="text-3xl font-bold mb-6">Nuestros Servicios</h2>
+  <p class="max-w-2xl mx-auto">Lecturas de tarot, mediumnidad, carta natal y mucho más para guiarte en tu camino espiritual.</p>
+  <a href="/servicios/" class="mt-6 inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition">Ver servicios</a>
+</section>
+
+<!-- Sección con parallax -->
+<section class="h-screen bg-fixed bg-center bg-cover flex items-center justify-center text-white"
+  style="background-image: url('{% static "img/Tienda.jpg" %}');">
+  <h2 class="text-4xl font-bold drop-shadow-xl">✨ Conectá con el Universo</h2>
+</section>
+
+<!-- Sección sólida oscura -->
+<section class="py-20 bg-black text-center">
+  <h2 class="text-3xl font-bold text-purple-300 mb-6">Tienda Esotérica</h2>
+  <p class="max-w-2xl mx-auto text-gray-300">Antigüedades, velas, collares y piedras únicas para tu altar.</p>
+  <a href="/productos/" class="mt-6 inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition">Ver tienda</a>
+</section>
+
+<!-- Otra sección con foto -->
+<section class="h-screen bg-cover bg-center flex items-center justify-center text-white"
+  style="background-image: url('{% static "img/IMG_9102.jpg" %}');">
+  <div class="bg-black/60 p-8 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-4">📚 Cursos</h2>
+    <p>Aprendé astrología, tarot y mediumnidad de la mano de expertos.</p>
+    <a href="/cursos/" class="mt-6 inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition">Ver cursos</a>
+  </div>
+</section>
+{% endblock %}

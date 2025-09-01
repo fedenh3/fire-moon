@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen text-white p-10">
+  <h1 class="text-4xl font-bold text-center mb-10">Cursos de Sirianmart</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for curso in cursos %}
+      <div class="bg-black/70 backdrop-blur-md rounded-2xl p-6 shadow-xl hover:scale-105 transition">
+        <h2 class="text-2xl font-bold text-purple-300 mb-2">{{ curso.nombre }}</h2>
+        <p class="mb-2 text-gray-300">{{ curso.descripcion }}</p>
+        <p class="font-semibold text-yellow-300">Precio: ${{ curso.precio }}</p>
+       <!-- Botón con link a WhatsApp -->
+      <a href="https://wa.me/5491168612804?text=Hola!%20Quiero%20más%20información%20sobre%20el%20curso%20{{ curso.nombre }}" 
+         target="_blank"
+         class="mt-3 block text-center bg-indigo-600 hover:bg-indigo-700 py-2 rounded-lg transition">
+        Más información
+      </a>
+      </div>
+    {% empty %}
+      <p class="text-center text-gray-300 col-span-3">No hay cursos disponibles por ahora.</p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-12 p-10 bg-black/70 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold text-purple-300 mb-4">✨ Agenda tu consulta ahora ✨</h2>
+    <p class="text-gray-200 mb-6">No te quedes con la duda, conecta con tu camino espiritual hoy mismo.</p>
+    <a href="https://wa.me/5491168612804?text=Hola!%20Quiero%20reservar%20una%20consulta"
+      target="_blank"
+      class="btn-magic">
+      Reservar consulta
+    </a>
+  </div>
+</div>
+
+{% endblock %}

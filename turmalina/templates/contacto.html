@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-lg bg-black/70 backdrop-blur-md rounded-2xl shadow-xl p-8">
+    <h2 class="text-3xl font-bold text-center text-purple-300 mb-6">Contáctanos</h2>
+
+    {% if mensaje_exito %}
+      <p class="text-green-400 text-center mb-4">{{ mensaje_exito }}</p>
+    {% endif %}
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit"
+        class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-800 transition">
+        Enviar mensaje
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

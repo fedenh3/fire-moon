@@ -1,0 +1,107 @@
+.card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(200, 100, 255, 0.7);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.img-container {
+  width: 100%;
+  height: 220px; /* altura fija para todas las fotos */
+  overflow: hidden;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ajusta sin deformar */
+  transition: transform 0.3s ease;
+}
+
+.img-container img:hover {
+  transform: scale(1.1); /* zoom mágico */
+}
+
+.card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(200, 100, 255, 0.7);
+}
+
+/* Elimina el recuadro de fondo de los contenidos */
+.container, .content, .main, main, section {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.7);  /* negro translúcido */
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+
+
+
+.btn-magic {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+  background: linear-gradient(90deg, #a855f7, #ec4899, #facc15);
+  background-size: 300% 300%;
+  transition: all 0.4s ease;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+}
+
+.btn-magic:hover {
+  background-position: right center;
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.9);
+}
+
+
+
+
+body {
+  background: url("/static/img/fondo-estrellas.jpg") no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+/* estrellas flotantes */
+.stars {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 5px #fff;
+  border-radius: 50%;
+  animation: blink 2s infinite ease-in-out alternate;
+}
+
+@keyframes blink {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
